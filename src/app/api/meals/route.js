@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
+import { getDefaultMealType } from '@/lib/quickLog';
 
 export async function POST(req) {
   try {
@@ -9,12 +10,8 @@ export async function POST(req) {
     // Default user since we removed NextAuth
     const userId = "default_user_janitha";
 
-    // Determine meal type based on current time to show a cute emoji on the frontend
-    const hour = new Date().getHours();
-    let type = "snack";
-    if (hour >= 5 && hour < 11) type = "breakfast";
-    else if (hour >= 11 && hour < 16) type = "lunch";
-    else if (hour >= 16 && hour < 22) type = "dinner";
+    // Determine meal type based on current time in user's timezone
+    const type = getDefaultMealType();
 
     // Support logging for a specific dateParam (YYYY-MM-DD) while keeping current time of day
     let loggedAt = new Date();

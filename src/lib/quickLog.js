@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 import { generateWithFallback, parseAIJson } from "@/lib/ai";
+import { getMealTypeForHourMinute } from "@/lib/mealTime";
 
 export const DEFAULT_USER_ID = "default_user_janitha";
 
@@ -46,11 +47,8 @@ export function getZonedNowParts(date = new Date(), timeZone = getUserTimeZone()
 }
 
 export function getDefaultMealType(date = new Date()) {
-  const { hour } = getZonedNowParts(date);
-  if (hour >= 5 && hour < 11) return "breakfast";
-  if (hour >= 11 && hour < 16) return "lunch";
-  if (hour >= 16 && hour < 22) return "dinner";
-  return "snack";
+  const { hour, minute } = getZonedNowParts(date);
+  return getMealTypeForHourMinute(hour, minute);
 }
 
 /**

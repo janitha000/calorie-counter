@@ -10,6 +10,7 @@ import { BottomBar } from './BottomBar';
 import { BottomSheet } from './BottomSheet';
 import { GoalModal } from './GoalModal';
 import { SwipeableContainer } from './SwipeableContainer';
+import { getMealTypeForLocalDate } from '@/lib/mealTime';
 
 export function TactileDashboard({
   initialMeals = [],
@@ -124,12 +125,8 @@ export function TactileDashboard({
       }
     }
 
-    // 4. Auto-select meal target by current hour
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 11) setActiveMealTarget('breakfast');
-    else if (hour >= 11 && hour < 16) setActiveMealTarget('lunch');
-    else if (hour >= 16 && hour < 21) setActiveMealTarget('dinner');
-    else setActiveMealTarget('snack');
+    // 4. Auto-select meal target by current local time
+    setActiveMealTarget(getMealTypeForLocalDate());
 
     // 5. PWA beforeinstallprompt capture
     const handleBeforeInstall = (e) => {

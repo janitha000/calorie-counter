@@ -22,12 +22,13 @@ export function FoodInput() {
       })
       .catch(console.error)
 
-    // Auto-select meal type based on time
-    const hour = new Date().getHours()
-    if (hour >= 5 && hour < 11) setMealType('breakfast')
-    else if (hour >= 11 && hour < 15) setMealType('lunch')
-    else if (hour >= 15 && hour < 18) setMealType('snack')
-    else setMealType('dinner')
+    // Auto-select meal type based on time (7-9 AM breakfast, 11-2 PM lunch, 6-9 PM dinner, else snack)
+    const now = new Date()
+    const totalMinutes = now.getHours() * 60 + now.getMinutes()
+    if (totalMinutes >= 7 * 60 && totalMinutes <= 9 * 60) setMealType('breakfast')
+    else if (totalMinutes >= 11 * 60 && totalMinutes <= 14 * 60) setMealType('lunch')
+    else if (totalMinutes >= 18 * 60 && totalMinutes <= 21 * 60) setMealType('dinner')
+    else setMealType('snack')
   }, [])
 
   const handleCameraClick = () => {

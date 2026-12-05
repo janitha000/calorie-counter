@@ -2,9 +2,9 @@
 
 import React, { useState, useRef } from 'react';
 import { Mic, MicOff, Camera, ArrowUp, Loader2, Check, RotateCcw, AlertCircle } from 'lucide-react';
+import { getMealTypeForLocalDate } from '@/lib/mealTime';
 
 export function QuickLogBar({
-  activeMealTarget = 'snack',
   dateParam,
   onMealsLogged,
   onUndoMeals,
@@ -38,7 +38,7 @@ export function QuickLogBar({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: trimmed,
-          type: activeMealTarget,
+          type: getMealTypeForLocalDate(),
           dateParam: dateParam || undefined,
         }),
       });
@@ -83,7 +83,7 @@ export function QuickLogBar({
     try {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('type', activeMealTarget);
+      formData.append('type', getMealTypeForLocalDate());
       if (dateParam) formData.append('dateParam', dateParam);
       if (text.trim()) {
         formData.append('caption', text.trim());
