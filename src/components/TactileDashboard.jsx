@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { TopHUD } from './TopHUD';
 import { MealStream } from './MealStream';
+import { QuickLogBar } from './QuickLogBar';
 import { BottomBar } from './BottomBar';
 import { BottomSheet } from './BottomSheet';
 import { GoalModal } from './GoalModal';
@@ -290,6 +291,27 @@ export function TactileDashboard({
     router.refresh();
   };
 
+  const handleQuickLogMeals = (newMeals = []) => {
+    const valid = newMeals.filter((m) => m && m.id);
+    if (valid.length === 0) return;
+    for (const m of valid) {
+      optimisticAddedRef.current.set(m.id, m);
+      optimisticDeletedRef.current.delete(m.id);
+    }
+    setMeals((prev) => {
+      const existingIds = new Set(prev.map((m) => m.id));
+      const toAdd = valid.filter((m) => !existingIds.has(m.id));
+      return [...toAdd.reverse(), ...prev];
+    });
+    router.refresh();
+  };
+
+  const handleUndoMeals = async (mealIds = []) => {
+    for (const id of mealIds) {
+      await handleDeleteMeal(id);
+    }
+  };
+
   const handleUpdateMeal = (updatedMeal) => {
     if (updatedMeal?.id && optimisticAddedRef.current.has(updatedMeal.id)) {
       optimisticAddedRef.current.set(updatedMeal.id, updatedMeal);
@@ -373,7 +395,15 @@ export function TactileDashboard({
         />
       </main>
 
-      {/* 3. Pinned Thumb-Zone Bottom Action Bar */}
+      {/* 3. Fire-and-forget Quick Log Bar */}
+      <QuickLogBar
+        activeMealTarget={activeMealTarget}
+        dateParam={dateParam}
+        onMealsLogged={handleQuickLogMeals}
+        onUndoMeals={handleUndoMeals}
+      />
+
+      {/* 4. Pinned Thumb-Zone Bottom Action Bar */}
       <BottomBar
         activeMealTarget={activeMealTarget}
         onOpenLogModal={handleOpenLogModal}

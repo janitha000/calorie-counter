@@ -72,7 +72,7 @@ export function MealStream({
   const targetWaterMl = (waterGoal || 8) * 250; // default 2000-2500ml
 
   return (
-    <div className="space-y-3.5 px-3.5 pt-3 pb-24">
+    <div className="space-y-3.5 px-3.5 pt-3 pb-36">
       {Object.entries(MEAL_CONFIG).map(([type, cfg]) => {
         const typeMeals = groupedMeals[type] || [];
         const isOpen = !!openSections[type];
