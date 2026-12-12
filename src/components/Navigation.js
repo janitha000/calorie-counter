@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Calendar, BarChart2 } from 'lucide-react';
+import { Home, Calendar, BarChart2, Sparkles } from 'lucide-react';
 
 export function Navigation() {
   const pathname = usePathname();
@@ -16,6 +16,7 @@ export function Navigation() {
     { name: 'Home', href: '/', icon: Home },
     { name: 'Summary', href: '/summary', icon: Calendar },
     { name: 'Stats', href: '/stats', icon: BarChart2 },
+    { name: 'Weekly', href: '/weekly', icon: Sparkles },
   ];
 
   return (

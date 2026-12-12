@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Plus, Utensils, BarChart2, Calendar } from 'lucide-react';
+import { Plus, Utensils, BarChart2, Calendar, Sparkles } from 'lucide-react';
 
 export function BottomBar({
   activeMealTarget = 'snack',
@@ -57,6 +57,17 @@ export function BottomBar({
           title="Daily Summary Breakdown"
         >
           <Calendar className="w-4 h-4" />
+        </Link>
+        <Link
+          href="/weekly"
+          className={`p-2 rounded-lg transition-colors ${
+            pathname === '/weekly' 
+              ? 'bg-[#10b981]/15 text-[#10b981]' 
+              : 'text-[#78716c] dark:text-[#8e8680] hover:text-[#1c1917] dark:hover:text-[#ede9e6]'
+          }`}
+          title="Weekly AI Analysis (Mon–Sun)"
+        >
+          <Sparkles className="w-4 h-4" />
         </Link>
       </div>
 

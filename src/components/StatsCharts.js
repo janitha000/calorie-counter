@@ -408,6 +408,26 @@ export function StatsCharts({ data = [], range = '7d', limits }) {
             </div>
           </div>
         </section>
+        {/* Weekly AI Analysis Callout */}
+        <Link
+          href="/weekly"
+          className="flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#151312] border border-[#e4dfd7] dark:border-[#282422] hover:border-[#10b981] transition-colors shadow-sm group"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-[#10b981]/15 border border-[#10b981]/30 flex items-center justify-center text-[#10b981] shrink-0">
+              <Sparkles className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-extrabold text-[#1c1917] dark:text-[#faf7f5]">
+                Weekly AI Analysis (Mon–Sun)
+              </div>
+              <div className="text-[10px] text-[#78716c] dark:text-[#8e8680] truncate">
+                Export any week&apos;s data as a prompt for Gemini
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-[#10b981] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+        </Link>
       </main>
     </div>
   );
